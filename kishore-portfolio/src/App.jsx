@@ -24,6 +24,19 @@ import bankingTransactions from './assets/banking-transactions.png';
 import bankingCards from './assets/banking-cards.png';
 import bankingConnected from './assets/banking-connected.png';
 import bankingSuccess from './assets/banking-success.png';
+import agentforgeDashboard from './assets/agentforge-dashboard.webp';
+import agentforgeAgentRun from './assets/agentforge-agent-run.webp';
+import agentforgeTelemetry from './assets/agentforge-telemetry.webp';
+import agentforgeWorkspace from './assets/agentforge-workspace-export.webp';
+import agentforgeSignin from './assets/agentforge-signin.webp';
+
+const agentforgeImages = [
+  { src: agentforgeDashboard, label: 'Dashboard · v0.1' },
+  { src: agentforgeAgentRun, label: 'Live Ollama run · v0.2' },
+  { src: agentforgeTelemetry, label: 'Model telemetry · v0.2' },
+  { src: agentforgeWorkspace, label: 'Workspace & ZIP export · v0.1' },
+  { src: agentforgeSignin, label: 'Authentication screen · v0.3' },
+];
 
 
 function App() {
@@ -59,6 +72,7 @@ const bankingImages = [
 
 const [bankingImageIndex, setBankingImageIndex] = useState(0);
 const [evaluatorImageIndex, setEvaluatorImageIndex] = useState(0);
+const [agentforgeImageIndex, setAgentforgeImageIndex] = useState(0);
 
 const nextBankingImage = () => {
   setBankingImageIndex((current) =>
@@ -123,12 +137,30 @@ screenshots: [
     github: 'https://github.com/kishoresingha108/ai-answer-script-evaluator',
     demo: null,
   },
+  {
+    number: '03',
+    title: 'AgentForge AI — Local Multi-Agent Engineering',
+    category: 'AGENTIC AI & SOFTWARE ENGINEERING',
+    description:
+      'A local-first software engineering workspace that uses a GPU-backed Ollama model and five coordinated roles to plan, generate and review Python projects, with traceable results and human approval before export.',
+    tech: ['Python', 'FastAPI', 'Ollama', 'Qwen2.5-Coder', 'SQLite', 'OAuth', 'GitHub API'],
+    features: [
+      'Five role-specific model calls, handoffs and token telemetry',
+      'Syntax checks, heuristic security inspection and bounded repair',
+      'Google and GitHub account linking with private workspace history',
+      'Approval-gated ZIP export and new-branch GitHub publishing integration',
+    ],
+    preview: 'agentforge-gallery',
+    github: 'https://github.com/kishoresingha108/agentforge-ai',
+    demo: null,
+  },
 ];
 
   const skills = [
     'HTML5', 'CSS3', 'JavaScript', 'React.js',
     'Node.js', 'Express.js', 'MongoDB', 'SQLite',
-    'Git', 'GitHub', 'REST APIs', 'Responsive Design'
+    'Git', 'GitHub', 'REST APIs', 'Responsive Design',
+    'Python', 'FastAPI', 'Ollama', 'OAuth'
   ];
 
   return (
@@ -270,7 +302,39 @@ screenshots: [
 
         
 <div className="showcase-visual">
-  {project.number === '01' ? (
+  {project.preview === 'agentforge-gallery' ? (
+    <div className="banking-gallery">
+      <img
+        src={agentforgeImages[agentforgeImageIndex].src}
+        alt={`AgentForge AI — ${agentforgeImages[agentforgeImageIndex].label}`}
+        className="banking-gallery-image"
+        loading="lazy"
+      />
+      <div className="banking-gallery-controls">
+        <button
+          type="button"
+          onClick={() => setAgentforgeImageIndex((current) =>
+            (current - 1 + agentforgeImages.length) % agentforgeImages.length)}
+          aria-label="Previous AgentForge screenshot"
+        >
+          ←
+        </button>
+        <span aria-live="polite">
+          {agentforgeImages[agentforgeImageIndex].label}
+          {' · '}
+          {agentforgeImageIndex + 1}/{agentforgeImages.length}
+        </span>
+        <button
+          type="button"
+          onClick={() => setAgentforgeImageIndex((current) =>
+            (current + 1) % agentforgeImages.length)}
+          aria-label="Next AgentForge screenshot"
+        >
+          →
+        </button>
+      </div>
+    </div>
+  ) : project.number === '01' ? (
     <div className="banking-gallery">
       <img
         src={bankingImages[bankingImageIndex].src}
@@ -413,6 +477,12 @@ screenshots: [
           </div>
 
           <div className="showcase-actions">
+            {project.status && (
+              <span className="showcase-status">
+                <span className="showcase-status-dot" aria-hidden="true" />
+                {project.status}
+              </span>
+            )}
             {project.github && (
               <a
                 href={project.github}

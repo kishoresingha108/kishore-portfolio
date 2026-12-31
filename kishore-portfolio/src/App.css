@@ -255,3 +255,6 @@ body{background:#050814;color:var(--text);background-image:radial-gradient(ellip
   width: 100%;
   margin: 25px auto 0 !important;
 }
+/* Pending repository status */
+.showcase-status { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #d1d8ea; font-weight: 600; }
+.showcase-status-dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: #ddbf85; }

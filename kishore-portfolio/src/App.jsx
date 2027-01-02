@@ -30,6 +30,24 @@ import agentforgeTelemetry from './assets/agentforge-telemetry.webp';
 import agentforgeWorkspace from './assets/agentforge-workspace-export.webp';
 import agentforgeSignin from './assets/agentforge-signin.webp';
 
+import sentinelOverview from './assets/sentinel-overview.png';
+import sentinelAnalytics from './assets/sentinel-threat-analytics.png';
+import sentinelIncidents from './assets/sentinel-incidents.png';
+import sentinelCases from './assets/sentinel-case-queue.png';
+import sentinelInvestigation from './assets/sentinel-investigation.png';
+import sentinelSignin from './assets/sentinel-signin.png';
+import sentinelSettings from './assets/sentinel-account-settings.png';
+
+const sentinelImages = [
+  { src: sentinelOverview, label: 'Security overview' },
+  { src: sentinelAnalytics, label: 'Threat analytics' },
+  { src: sentinelIncidents, label: 'Incident queue' },
+  { src: sentinelCases, label: 'Case queue' },
+  { src: sentinelInvestigation, label: 'Investigation copilot' },
+  { src: sentinelSignin, label: 'Sign in' },
+  { src: sentinelSettings, label: 'Account settings' },
+];
+
 const agentforgeImages = [
   { src: agentforgeDashboard, label: 'Dashboard · v0.1' },
   { src: agentforgeAgentRun, label: 'Live Ollama run · v0.2' },
@@ -73,6 +91,7 @@ const bankingImages = [
 const [bankingImageIndex, setBankingImageIndex] = useState(0);
 const [evaluatorImageIndex, setEvaluatorImageIndex] = useState(0);
 const [agentforgeImageIndex, setAgentforgeImageIndex] = useState(0);
+const [sentinelImageIndex, setSentinelImageIndex] = useState(0);
 
 const nextBankingImage = () => {
   setBankingImageIndex((current) =>
@@ -152,6 +171,23 @@ screenshots: [
     ],
     preview: 'agentforge-gallery',
     github: 'https://github.com/kishoresingha108/agentforge-ai',
+    demo: null,
+  },
+  {
+    number: '04',
+    title: 'Sentinel AI — AI-Powered Security Operations',
+    category: 'CYBERSECURITY & MACHINE LEARNING',
+    description:
+      'A local-first security monitoring and investigation workspace that analyzes security event logs, identifies suspicious patterns using rules and machine learning, and supports human-led incident investigation with an optional local AI copilot.',
+    tech: ['Python', 'FastAPI', 'SQLite', 'Scikit-learn', 'Ollama', 'OAuth', 'Docker'],
+    features: [
+      'Rule-based threat signals and Isolation Forest anomaly detection',
+      'Security dashboards, incident evidence and investigation case management',
+      'Local Ollama copilot, verification checklists and human assessment',
+      'Role-based access, Google and GitHub account linking, PDF and JSON reports',
+    ],
+    preview: 'sentinel-gallery',
+    github: 'https://github.com/kishoresingha108/sentinel-ai',
     demo: null,
   },
 ];
@@ -329,6 +365,38 @@ screenshots: [
           onClick={() => setAgentforgeImageIndex((current) =>
             (current + 1) % agentforgeImages.length)}
           aria-label="Next AgentForge screenshot"
+        >
+          →
+        </button>
+      </div>
+    </div>
+  ) : project.preview === 'sentinel-gallery' ? (
+    <div className="banking-gallery">
+      <img
+        src={sentinelImages[sentinelImageIndex].src}
+        alt={`Sentinel AI — ${sentinelImages[sentinelImageIndex].label}`}
+        className="banking-gallery-image"
+        loading="lazy"
+      />
+      <div className="banking-gallery-controls">
+        <button
+          type="button"
+          onClick={() => setSentinelImageIndex((current) =>
+            (current - 1 + sentinelImages.length) % sentinelImages.length)}
+          aria-label="Previous Sentinel screenshot"
+        >
+          ←
+        </button>
+        <span aria-live="polite">
+          {sentinelImages[sentinelImageIndex].label}
+          {' · '}
+          {sentinelImageIndex + 1}/{sentinelImages.length}
+        </span>
+        <button
+          type="button"
+          onClick={() => setSentinelImageIndex((current) =>
+            (current + 1) % sentinelImages.length)}
+          aria-label="Next Sentinel screenshot"
         >
           →
         </button>
